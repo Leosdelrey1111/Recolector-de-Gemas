@@ -233,7 +233,7 @@ public class MainMenuController : MonoBehaviour
 
         Text srvLbl = UIHelper.CreateText(card, "SrvLbl", "URL del Servidor (ws:// o wss://):", 16, TextDark, TextAnchor.MiddleLeft, FontStyle.Bold);
         UIHelper.SetAnchored(srvLbl.rectTransform, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(36f, -134f), new Vector2(380f, 24f));
-        serverInput = UIHelper.CreateInputField(card, "ServerInput", "ws://localhost:8080", MultiplayerManager.Instance.ServerUrl);
+        serverInput = UIHelper.CreateInputField(card, "ServerInput", MultiplayerManager.DefaultServerUrl, MultiplayerManager.Instance.ServerUrl);
         UIHelper.SetAnchored(serverInput.GetComponent<RectTransform>(), new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -160f), new Vector2(-72f, 40f));
 
         Button createBtn = UIHelper.CreateButton(card, "CreateRoomBtn", "Crear Sala", BtnMint, Color.white, 20, () =>

@@ -30,7 +30,9 @@ public class MultiplayerManager : MonoBehaviour
     private WebSocketClient socket;
     private string pendingActionJson;
 
-    public string ServerUrl { get; private set; } = "ws://localhost:8080";
+    public const string DefaultServerUrl = "wss://recolector-de-gemas.onrender.com";
+
+    public string ServerUrl { get; private set; } = DefaultServerUrl;
     public string LocalPlayerId { get; private set; }
     public string LocalPlayerName { get; private set; } = "Jugador";
     public string RoomCode { get; private set; }
@@ -155,7 +157,12 @@ public class MultiplayerManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
-        ServerUrl = PlayerPrefs.GetString("ServerUrl", "ws://localhost:8080");
+        string savedUrl = PlayerPrefs.GetString("ServerUrl", DefaultServerUrl);
+        if (string.IsNullOrWhiteSpace(savedUrl) || savedUrl == "ws://localhost:8080")
+        {
+            savedUrl = DefaultServerUrl;
+        }
+        ServerUrl = savedUrl;
         LocalPlayerName = PlayerPrefs.GetString("PlayerName", "Jugador" + UnityEngine.Random.Range(10, 99));
 
         socket = gameObject.AddComponent<WebSocketClient>();
@@ -487,7 +494,7 @@ public class MultiplayerManager : MonoBehaviour
 
     private static string NormalizeWebSocketUrl(string raw)
     {
-        if (string.IsNullOrWhiteSpace(raw)) return "ws://localhost:8080";
+        if (string.IsNullOrWhiteSpace(raw)) return DefaultServerUrl;
         string u = raw.Trim();
         u = u.Replace("ws://http://", "ws://").Replace("ws://https://", "wss://");
         u = u.Replace("ws://http//", "ws://").Replace("ws://https//", "wss://");
