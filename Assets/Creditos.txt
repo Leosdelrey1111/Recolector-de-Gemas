@@ -1,0 +1,12 @@
+Nombre del paquete: Sprout Lands - Sprites - Basic pack
+Autor: Cup Nooble
+Enlace de itch.io: https://cupnooble.itch.io/sprout-lands-asset-pack
+Licencia: FREE
+Tamaño de celda (PPU): 16 X 16
+
+
+Escena: BosqueNinja
+Nombre del paquete: Sunny Land (usado como "El zorro y su mundo")
+Contenido usado: tileset.png (16x16), props (tree, pine, rock, rock-1, rock-2, bush, shrooms) y Foxy (idle, run, climb, frames de 33x32)
+Licencia: ver Assets/ElZorro/public-license.pdf
+Nota: el tile de pasto plano se genera en el editor con el verde del propio tileset.
